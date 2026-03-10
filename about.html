@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About | Portrait Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #f5f0e8;
+  --gold: #c9a96e;
+  --gold-light: #e8d5a3;
+  --dark: #0f0e0c;
+  --charcoal: #1c1a17;
+  --mid: #3a3630;
+  --light-text: #b8b0a0;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body { font-family:'Montserrat',sans-serif; background:var(--dark); color:var(--cream); overflow-x:hidden; }
+
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  padding:24px 60px; display:flex; align-items:center; justify-content:space-between;
+  background:rgba(15,14,12,0.95); backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(201,169,110,0.15);
+}
+.brand { font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:600; color:var(--cream); text-decoration:none; letter-spacing:2px; }
+.brand span { color:var(--gold); }
+.nav-links { display:flex; gap:40px; list-style:none; }
+.nav-links a { font-size:0.7rem; font-weight:500; letter-spacing:2.5px; text-transform:uppercase; color:var(--light-text); text-decoration:none; position:relative; transition:color 0.3s; }
+.nav-links a::after { content:''; position:absolute; bottom:-4px; left:0; width:0; height:1px; background:var(--gold); transition:width 0.3s; }
+.nav-links a:hover, .nav-links a.active { color:var(--cream); }
+.nav-links a:hover::after, .nav-links a.active::after { width:100%; }
+.nav-book { font-size:0.65rem; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; color:var(--dark); background:var(--gold); padding:10px 24px; text-decoration:none; transition:background 0.3s; }
+.nav-book:hover { background:var(--gold-light); }
+
+.page-hero {
+  padding: 180px 0 100px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.page-hero::before {
+  content:'';
+  position:absolute; inset:0;
+  background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(201,169,110,0.07) 0%, transparent 70%);
+}
+.page-hero-label { font-size:0.6rem; font-weight:600; letter-spacing:5px; text-transform:uppercase; color:var(--gold); margin-bottom:16px; }
+.page-hero h1 { font-family:'Cormorant Garamond',serif; font-size:clamp(3rem,6vw,5.5rem); font-weight:300; line-height:1.1; }
+.page-hero h1 em { font-style:italic; color:var(--gold); }
+
+.divider { width:60px; height:1px; background:var(--gold); margin:32px auto; }
+
+.section { padding:100px 0; }
+.container { max-width:1200px; margin:0 auto; padding:0 60px; }
+.section-label { font-size:0.6rem; font-weight:600; letter-spacing:5px; text-transform:uppercase; color:var(--gold); margin-bottom:16px; }
+.section-title { font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,3.5vw,3rem); font-weight:300; line-height:1.2; margin-bottom:32px; }
+.section-title em { font-style:italic; color:var(--gold); }
+.body-text { font-size:0.85rem; font-weight:300; line-height:1.9; color:var(--light-text); }
+
+.about-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+
+.img-frame {
+  position:relative;
+}
+.img-frame::before {
+  content:''; position:absolute;
+  top:-20px; left:-20px; right:20px; bottom:20px;
+  border:1px solid rgba(201,169,110,0.2); z-index:0;
+  transition:all 0.4s;
+}
+.img-frame:hover::before { top:-10px; left:-10px; }
+.img-frame img { width:100%; height:480px; object-fit:cover; position:relative; z-index:1; filter:grayscale(20%); transition:filter 0.4s; }
+.img-frame:hover img { filter:grayscale(0); }
+
+.stats-row { display:flex; gap:48px; margin-top:48px; padding-top:40px; border-top:1px solid rgba(201,169,110,0.15); }
+.stat { display:flex; flex-direction:column; gap:4px; }
+.stat-num { font-family:'Cormorant Garamond',serif; font-size:3rem; font-weight:300; color:var(--gold); line-height:1; }
+.stat-label { font-size:0.6rem; letter-spacing:2px; text-transform:uppercase; color:var(--light-text); }
+
+.philosophy-section { background:var(--charcoal); }
+.philosophy-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:2px; margin-top:60px; }
+.philosophy-card { padding:48px 40px; background:var(--dark); }
+.philosophy-card h3 { font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:400; margin-bottom:16px; }
+.philosophy-card p { font-size:0.8rem; font-weight:300; line-height:1.8; color:var(--light-text); }
+.phi-icon { font-size:1.5rem; margin-bottom:20px; opacity:0.6; }
+
+.photographer-section { text-align:center; }
+.photographer-section .body-text { max-width:600px; margin:0 auto; }
+
+footer { background:#080807; border-top:1px solid rgba(201,169,110,0.1); padding:60px; }
+.footer-inner { display:flex; justify-content:space-between; align-items:center; max-width:1200px; margin:0 auto; }
+.footer-brand { font-family:'Cormorant Garamond',serif; font-size:1.4rem; font-weight:400; letter-spacing:2px; }
+.footer-brand span { color:var(--gold); }
+.footer-info { font-size:0.7rem; font-weight:300; color:var(--light-text); line-height:1.8; text-align:center; }
+.footer-copy { font-size:0.65rem; color:var(--mid); letter-spacing:1px; text-align:right; }
+
+.reveal { opacity:0; transform:translateY(30px); transition:opacity 0.8s ease, transform 0.8s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+@media(max-width:768px){
+  nav { padding:20px 24px; }
+  .container { padding:0 24px; }
+  .nav-links, .nav-book { display:none; }
+  .about-grid { grid-template-columns:1fr; gap:40px; }
+  .philosophy-grid { grid-template-columns:1fr; }
+  .stats-row { gap:24px; flex-wrap:wrap; }
+  .footer-inner { flex-direction:column; gap:24px; text-align:center; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="brand">Portrait<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="services.html">Services</a></li>
+  </ul>
+  <a href="contact.html" class="nav-book">Book Session</a>
+</nav>
+
+<section class="page-hero">
+  <p class="page-hero-label">Our Studio</p>
+  <h1>About<br><em>Portrait Studio</em></h1>
+  <div class="divider"></div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="img-frame reveal">
+        <img src="img/std.jpg" alt="Portrait Studio">
+      </div>
+      <div class="reveal" style="transition-delay:0.2s">
+        <p class="section-label">Who We Are</p>
+        <h2 class="section-title">Dedicated to Capturing <em>Timeless Memories</em></h2>
+        <p class="body-text">Portrait Studio is a professional portrait photography studio dedicated to capturing beautiful and timeless images. We specialize in portrait, wedding, and family photography sessions.</p>
+        <p class="body-text" style="margin-top:16px;">Our studio uses professional lighting, modern cameras, and creative photography techniques to produce high-quality images for every client.</p>
+        <p class="body-text" style="margin-top:16px;">Whether it's a personal portrait, graduation photo, or family session, we ensure every photo tells a story and captures the true personality of our subjects.</p>
+        <div class="stats-row">
+          <div class="stat">
+            <span class="stat-num">5+</span>
+            <span class="stat-label">Years Experience</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">500+</span>
+            <span class="stat-label">Sessions Completed</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">100%</span>
+            <span class="stat-label">Client Satisfaction</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section philosophy-section">
+  <div class="container">
+    <p class="section-label reveal">Our Approach</p>
+    <h2 class="section-title reveal">Photography as an <em>Art Form</em></h2>
+    <div class="philosophy-grid">
+      <div class="philosophy-card reveal">
+        <div class="phi-icon">◆</div>
+        <h3>Creative Vision</h3>
+        <p>Every session begins with a creative concept tailored to you — from lighting choices to backdrop selection, every detail is intentional.</p>
+      </div>
+      <div class="philosophy-card reveal" style="transition-delay:0.15s">
+        <div class="phi-icon">◆</div>
+        <h3>Technical Excellence</h3>
+        <p>We use professional-grade equipment and studio lighting to ensure every image is sharp, beautifully lit, and technically flawless.</p>
+      </div>
+      <div class="philosophy-card reveal" style="transition-delay:0.3s">
+        <div class="phi-icon">◆</div>
+        <h3>Lasting Memories</h3>
+        <p>Photography is not just about taking pictures — it's about preserving the moments and emotions that define your story.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section photographer-section">
+  <div class="container">
+    <p class="section-label reveal" style="text-align:center">Meet the Team</p>
+    <h2 class="section-title reveal" style="text-align:center; max-width:500px; margin:0 auto 24px;">Our Lead <em>Photographer</em></h2>
+    <div class="divider"></div>
+    <p class="body-text reveal" style="max-width:600px; margin:0 auto 16px;">Our lead photographer brings over 5 years of experience in portrait and event photography. With a passion for creativity and an eye for detail, every photoshoot is carefully planned to deliver stunning results.</p>
+    <p class="body-text reveal" style="max-width:600px; margin:24px auto 0;">We believe that photography is not just about taking pictures, but about preserving moments that last forever — and telling the stories that make each life unique.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">Portrait<span>.</span></div>
+    <div class="footer-info">info@portrait.com &nbsp;·&nbsp; +91 9876543210</div>
+    <div class="footer-copy">© 2026 Portrait Studio.<br>All Rights Reserved.</div>
+  </div>
+</footer>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold:0.1 });
+reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
